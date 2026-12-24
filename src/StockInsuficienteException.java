@@ -5,10 +5,13 @@ public class StockInsuficienteException extends NegocioException {
     private final int disponible;
     private final int solicitado;
 
-    // TODO 1: Inicializar codigoError="STOCK_INSUFICIENTE", guardar producto/disponible/solicitado
-    // y completar el mensaje descriptivo y los getters.
+    // TODO 1
     public StockInsuficienteException(String producto, int disponible, int solicitado) {
-        super("PENDIENTE", String.format(Locale.US, "Pendiente TODO 1: %s", producto));
+        // Inicializa el codigo de error y el mensaje descriptivo en la clase base
+        super("STOCK_INSUFICIENTE", String.format(Locale.US,
+                "Stock insuficiente para %s: disponible=%d, solicitado=%d.",
+                producto, disponible, solicitado));
+        // Almacena los datos de contexto del fallo de stock
         this.producto = producto;
         this.disponible = disponible;
         this.solicitado = solicitado;
