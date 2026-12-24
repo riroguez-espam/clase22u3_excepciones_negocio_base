@@ -7,17 +7,21 @@ import sys
 from typing import Any
 
 
+# Define las expresiones regulares de practicas prohibidas en Java y su mensaje de rechazo
 PROHIBITED_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # Detecta bloques catch vacios o con solo comentarios
     (
         "Bloque catch vacio detectado. Maneja o propaga la excepcion explicitamente.",
         re.compile(
             r"\bcatch\s*\([^)]+\)\s*\{\s*(?://[^\n]*\s*|/\*[\s\S]*?\*/\s*)*\}"
         ),
     ),
+    # Detecta el lanzamiento generico de Exception
     (
         "Uso prohibido de 'throw new Exception(...)'. Lanza una excepcion de negocio concreta.",
         re.compile(r"\bthrow\s+new\s+(?:java\.lang\.)?Exception\s*\("),
     ),
+    # Detecta la captura amplia de Throwable o Error
     (
         "Uso prohibido de 'catch (Throwable ...)' o 'catch (Error ...)'. Captura excepciones especificas.",
         re.compile(r"\bcatch\s*\(\s*(?:java\.lang\.)?(?:Throwable|Error)\b"),
