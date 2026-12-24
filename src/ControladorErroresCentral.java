@@ -1,7 +1,7 @@
 public class ControladorErroresCentral {
     private final ValidadorPedido validador = new ValidadorPedido();
 
-    // TODO 3
+    // todo 3: centraliza el try-catch por especificidad y devuelve respuestas codificadas 200, 409, 400 o 422
     public String procesarPedido(String producto, int cantidad, double precioUnitario, int stockDisponible) {
         try {
             // Ejecuta la validacion y confirmacion del pedido

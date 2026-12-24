@@ -1,7 +1,7 @@
 import java.util.Locale;
 
 public class ValidadorPedido {
-    // TODO 2
+    // todo 2: aplica validaciones defensivas tempranas, verifica stock disponible y calcula el total
     public String confirmar(String producto, int cantidad, double precioUnitario, int stockDisponible)
             throws NegocioException {
         // Valida que el nombre del producto no sea nulo ni vacio

@@ -5,7 +5,7 @@ public class StockInsuficienteException extends NegocioException {
     private final int disponible;
     private final int solicitado;
 
-    // TODO 1
+    // todo 1: inicializa codigoError="STOCK_INSUFICIENTE", el mensaje descriptivo y los datos de stock
     public StockInsuficienteException(String producto, int disponible, int solicitado) {
         // Inicializa el codigo de error y el mensaje descriptivo en la clase base
         super("STOCK_INSUFICIENTE", String.format(Locale.US,
