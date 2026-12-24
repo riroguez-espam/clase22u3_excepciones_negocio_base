@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Write|Edit|StrReplace",
+        "command": "python3 .agents/validar-negocio.py"
+      }
+    ]
+  }
+}
