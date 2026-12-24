@@ -25,6 +25,7 @@ PROHIBITED_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 
+# Obtiene la ruta del archivo objetivo para verificar si corresponde a un archivo .java
 def extract_target_path(args: dict[str, Any]) -> str:
     """Extrae la ruta del archivo objetivo desde los argumentos de la herramienta."""
     for key in ("path", "Path", "file_path", "target_file"):
@@ -34,6 +35,7 @@ def extract_target_path(args: dict[str, Any]) -> str:
     return ""
 
 
+# Extrae el codigo nuevo o modificado desde los argumentos para poder inspeccionarlo
 def extract_code_fragments(args: dict[str, Any]) -> list[str]:
     """Recopila los fragmentos de codigo propuestos en la edicion o escritura."""
     fragments: list[str] = []
@@ -53,6 +55,7 @@ def extract_code_fragments(args: dict[str, Any]) -> list[str]:
     return fragments
 
 
+# Valida si el codigo Java propuesto incumple alguna regla prohibida y retorna allow o deny
 def validate_payload(payload: dict[str, Any]) -> dict[str, str]:
     """Evalua la llamada de herramienta y devuelve decision 'allow' o 'deny'."""
     tool_call = payload.get("toolCall")
@@ -79,6 +82,7 @@ def validate_payload(payload: dict[str, Any]) -> dict[str, str]:
     return {"decision": "allow"}
 
 
+# Lee la entrada JSON desde stdin, valida que tenga formato correcto y muestra el resultado
 def main() -> int:
     """Punto de entrada del hook: lee JSON por stdin y emite el veredicto en JSON."""
     raw_input = sys.stdin.read().strip()
