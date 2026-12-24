@@ -1,18 +1,22 @@
 public class ControladorErroresCentral {
     private final ValidadorPedido validador = new ValidadorPedido();
 
-    // TODO 3: Ejecutar validador.confirmar(...) dentro de un bloque try-catch centralizado:
-    // - exito -> "[200 OK] " + resultado
-    // - StockInsuficienteException -> "[409 " + e.getCodigoError() + "] " + e.getMessage()
-    // - DatosPedidoInvalidosException -> "[400 " + e.getCampo().toUpperCase() + "] " + e.getMessage()
-    // - NegocioException -> "[422 " + e.getCodigoError() + "] " + e.getMessage()
+    // TODO 3
     public String procesarPedido(String producto, int cantidad, double precioUnitario, int stockDisponible) {
         try {
-            return "[PENDIENTE] " + validador.confirmar(producto, cantidad, precioUnitario, stockDisponible);
+            // Ejecuta la validacion y confirmacion del pedido
+            String resultado = validador.confirmar(producto, cantidad, precioUnitario, stockDisponible);
+            // Devuelve respuesta exitosa con codigo 200 OK
+            return "[200 OK] " + resultado;
+        } catch (StockInsuficienteException e) {
+            // Captura conflicto de regla de negocio antes que NegocioException (mayor especificidad)
+            return "[409 " + e.getCodigoError() + "] " + e.getMessage();
+        } catch (DatosPedidoInvalidosException e) {
+            // Captura datos de entrada invalidos indicando el campo afectado
+            return "[400 " + e.getCampo().toUpperCase() + "] " + e.getMessage();
         } catch (NegocioException e) {
-            return "[ERROR] " + e.getMessage();
-        } catch (RuntimeException e) {
-            return "[PENDIENTE-VALIDACION] " + e.getMessage();
+            // Captura cualquier otra excepcion verificada del dominio de negocio
+            return "[422 " + e.getCodigoError() + "] " + e.getMessage();
         }
     }
 }
